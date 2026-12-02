@@ -5,8 +5,8 @@
 ## 包含内容
 
 - 自建 skills（位于 `skills/`）：
-  - `arch-blueprint`（依赖 `mattpocock-skills` 中的 `grilling`、`domain-modeling`、`codebase-design`）
-  - `arch-dojo`（使用 `codebase-design` 词汇）
+  - `arch-blueprint`（需求访谈、深模块划分与可演进目录蓝图；依赖 `mattpocock-skills` 中的 `grilling`、`domain-modeling`、`codebase-design`）
+  - `arch-dojo`（架构划分刻意练习道场；依赖 `mattpocock-skills` 中的 `codebase-design`）
   - `mcp-deepwiki`（依赖本机 Node.js / `npx`）
 - 自动同步的第三方仓库：
   - `mattpocock/skills`（挂载 `engineering`、`productivity`）
