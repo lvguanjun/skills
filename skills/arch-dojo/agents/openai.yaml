@@ -1,0 +1,5 @@
+interface:
+  display_name: "Architecture Dojo"
+  short_description: "Hands-on sparring drills for deep-module architecture"
+policy:
+  allow_implicit_invocation: false

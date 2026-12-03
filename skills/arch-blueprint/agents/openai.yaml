@@ -1,0 +1,5 @@
+interface:
+  display_name: "Architecture Blueprint"
+  short_description: "Interview requirements and design deep-module code layout"
+policy:
+  allow_implicit_invocation: false
