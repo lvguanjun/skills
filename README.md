@@ -7,7 +7,7 @@
 - 自建 skills（位于 `skills/`）：
   - `arch-blueprint`（需求访谈、深模块划分与可演进目录蓝图；依赖 `mattpocock-skills` 中的 `grilling`、`domain-modeling`、`codebase-design`）
   - `arch-dojo`（架构划分刻意练习道场；依赖 `mattpocock-skills` 中的 `codebase-design`）
-  - `implement-with`（将当前讨论交接给指定模型的实现子 agent；依赖 `mattpocock-skills` 中的 `tdd`、`code-review`）
+  - `implement-with`（通过指定模型的独立实现子 agent 镜像执行 `implement`，支持直接传入 ticket 或交接当前讨论，同时保留主会话供复盘；依赖 `mattpocock-skills` 中的 `tdd`、`code-review`）
   - `mcp-deepwiki`（依赖本机 Node.js / `npx`）
 - 自动同步的第三方仓库：
   - `mattpocock/skills`（挂载 `engineering`、`productivity`）
