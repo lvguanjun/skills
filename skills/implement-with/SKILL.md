@@ -1,18 +1,20 @@
 ---
 name: implement-with
-description: Implement a ticket or the current discussion in a fresh implementer subagent, optionally on a specified model.
+description: Implement a ticket or the current discussion via fresh subagents, optionally on a specified model.
 argument-hint: "[model] [ticket] [extra instructions]"
 disable-model-invocation: true
 ---
 
 # Implement With
 
-Delegate one implementation run to a single fresh implementer subagent on the current branch, optionally overriding the model, while keeping this host session intact for follow-up discussion.
+Delegate implementation and two-axis review to fresh subagents on the current branch, optionally overriding the model, while keeping this host session as the depth-1 orchestrator and open for follow-up discussion.
 
 ## Steps
 
-1. **Parse arguments.** `model` and `ticket` are optional and accepted in any order; treat remaining text as extra instructions (including effort, commit, or ticket-update overrides).
-   - **Model**: if provided, match against models available to your subagent tool (exact IDs or unambiguous shorthands) and ask before proceeding if ambiguous or unknown. If omitted, inherit the current model.
+1. **Parse arguments.** `model` and `ticket` are optional and accepted in any order; treat remaining text as extra instructions (including separate review-model, effort, commit, or ticket-update overrides).
+   - **Models**: match any requested model against models available to your subagent tool (exact IDs or unambiguous shorthands); ask before proceeding if ambiguous or unknown.
+     - By default, the review model matches the implementation model: a specified model applies to implementation, review, and review-fix subagents; when omitted, all subagents inherit the current model.
+     - If extra instructions specify a different review model (or explicitly request the current model for review), apply that override only to the `code-review` subagents (omitting the model override when the current model is requested).
    - **Mode**: if one ticket (or a small group of tightly related tickets) is referenced, run **Ticket mode**; otherwise run **Discussion mode**. Ask before proceeding if an argument cannot be unambiguously classified.
 
 2. **Prepare the input.** Produce the **input pointer(s)** for the subagent:
@@ -28,15 +30,22 @@ Delegate one implementation run to a single fresh implementer subagent on the cu
      - Context pointers (paths or URLs) to relevant repo artifacts (`GLOSSARY.md`, ADRs, prototypes, commits) rather than duplicating their contents
      - Redact any sensitive values (keys, tokens, passwords, PII).
 
-3. **Run the implementer subagent.** Capture the current `HEAD` commit SHA as the review fixed point. Start one implementer subagent with a fresh context window (applying the resolved model override, if any). Pass the **input pointer(s)**, fixed-point SHA, and any extra instructions, and instruct it to:
+3. **Run the implementer subagent.** Capture the current `HEAD` commit SHA as the review fixed point. Start one fresh implementer subagent (applying the resolved implementation model override, if any). Pass the **input pointer(s)** and any extra instructions, and instruct it to:
    - Read the **input pointer(s)** and any referenced repo artifacts before editing; implement the decided work as specified without reopening the plan.
    - Invoke `mattpocock-skills:tdd` where possible (at pre-agreed seams if specified).
    - Run typechecking and targeted tests regularly, and the full test/verification suite once at the end.
-   - Commit the work to the current branch (citing any ticket reference in the commit message), invoke `mattpocock-skills:code-review` with the fixed-point SHA and **input pointer(s)** as the review spec source, and commit any review fixes on top—unless extra instructions override committing.
+   - Commit the work to the current branch (citing any ticket reference in the commit message), unless extra instructions override committing.
    - Leave any ticket status and acceptance checkboxes untouched unless extra instructions explicitly request updating them.
 
-4. **Report.** Clean up the subagent if your harness requires it, then report concisely so the user can review or question the implementation in this host session:
-   - **Input pointer(s)** (with resolved title(s) for tickets)
+   Clean up the implementer subagent if your harness requires it.
+
+4. **Review and fix from this host session.** If the implementer stopped on a blocker with nothing ready to review, skip to Step 5. Otherwise:
+   - Invoke `mattpocock-skills:code-review` from this host session with the fixed-point SHA and **input pointer(s)** as the spec source, applying the resolved review model override (if any) to both parallel review subagents.
+   - If `code-review` surfaces actionable findings, start one fresh implementer subagent (applying the resolved implementation model override, if any) with the **input pointer(s)** and both review reports, and instruct it to fix those findings, re-run the full verification suite, and commit the review fixes on top (unless extra instructions override committing). Clean up that subagent if your harness requires it.
+   - If `code-review` reports no actionable findings, skip the fix pass.
+
+5. **Report.** Report concisely so the user can review or question the implementation in this host session:
+   - **Input pointer(s)** (with resolved title(s) for tickets) and model(s) used when overridden
    - Changed files, brief implementation summary, and key tradeoffs
    - Verification and two-axis `code-review` (Standards / Spec) summary
    - Commit SHA(s) (implementation commit and any review-fix commit), or blockers if incomplete

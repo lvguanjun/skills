@@ -17,5 +17,5 @@ A temporary transfer document capturing decided work from the **Host Session** w
 _Avoid_: spec, prompt dump
 
 **Implementer Subagent**:
-A single isolated subagent started in a fresh context window, optionally running a user-specified model, to execute one implementation run.
+An isolated subagent started in a fresh context window, optionally running a user-specified model, to execute an implementation or review-fix pass.
 _Avoid_: worker, background agent

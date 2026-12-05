@@ -1,5 +1,5 @@
 interface:
   display_name: "Implement With"
-  short_description: "Implement a ticket or discussion via a subagent on a specified model"
+  short_description: "Implement and review a ticket or discussion via fresh subagents"
 policy:
   allow_implicit_invocation: false
